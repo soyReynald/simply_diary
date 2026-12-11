@@ -65,9 +65,7 @@ session_start();
             include_once("views/diary_text_view.php");
 
          ?>
-    </main>
-    
-    
+    </main>    
 </body>
 <!-- src to be added -->
 <script type="text/javascript" src="src/main.js"></script>
