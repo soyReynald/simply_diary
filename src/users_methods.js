@@ -3,7 +3,7 @@ async function login() {
     var user_name_ = document.getElementById("username").value;
     var password_ = document.getElementById("password").value;
 
-    const url = "/simply_diary/api/users.php"; // Not being used yet.
+    const url = "/simply_diary/api/process_login_.php"; // Not being used yet.
 
     // Encryptating
     const myData = { username: user_name_, password: password_, salt: 720};
@@ -29,7 +29,7 @@ async function login() {
         }
     
     const result = await response.json();
-    console.log(result);
+    console.log("Username: ", result.username);
     
     //  if (result.response == "true") {
     //      alert("User is equal");
@@ -38,6 +38,12 @@ async function login() {
         console.error(error.message);
     }
 };
+
+
+document.getElementById("myForm").addEventListener("click", function(event){
+  event.preventDefault();
+  document.getElementById("myForm").style.display = "none";
+});
 
 		
 		// TO SEND the formulary trough HERE.
