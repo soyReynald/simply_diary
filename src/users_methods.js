@@ -1,49 +1,52 @@
-// Creating an user to be retrieve on our database easier as JSON
-async function login() {
-    var user_name_ = document.getElementById("username").value;
-    var password_ = document.getElementById("password").value;
+// Login event
+document.getElementById("submit_login_").addEventListener("click", function(event) {
+        var user_name_ = document.getElementById("username").value;
+        var password_ = document.getElementById("password").value;
 
-    const url = "/simply_diary/api/process_login_.php"; // Not being used yet.
+        const url = "/simply_diary/api/process_login_.php"; // Not being used yet.
 
-    // Encryptating
-    const myData = { username: user_name_, password: password_, salt: 720};
-    const encrypt_psw = myData.password + myData.salt;
-    const myDataTOSend = myData; // We should create the generated cookie to add in here.
-
-    // console.log(JSON.stringify(myDataTOSend)); 
-    event.preventDefault(); // Prevent the default form submission behavior
-    
-    // -- division
-
-    try {
-        const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                'Content-Type': 'application/json'
-            },
-                body: JSON.stringify(myDataTOSend)  // Convert the JS object to a JSON string
-            });
+        // Encryptating
+        const myData = { username: user_name_, password: password_, salt: 720};
+        const encrypt_psw = myData.password + myData.salt;
+        const myDataTOSend = myData; // We should create the generated cookie to add in here.
         
-        if (!response.ok) {
-                throw new Error(`Response status: ${response.status}`);
-        }
-    
-    const result = await response.json();
-    console.log("Username: ", result.username);
-    
-    //  if (result.response == "true") {
-    //      alert("User is equal");
-    //  }
-    } catch (error) {
-        console.error(error.message);
-    }
-};
+        console.log(JSON.stringify(myData.username)); 
+});
+// Creating an user to be retrieve on our database easier as JSON
 
+    
+    // event.preventDefault(); // Prevent the default form submission behavior
+    
+    // // -- division
 
+    // try {
+    //     const response = await fetch(url, {
+    //             method: 'POST',
+    //             headers: {
+    //             'Content-Type': 'application/json'
+    //         },
+    //             body: JSON.stringify(myDataTOSend)  // Convert the JS object to a JSON string
+    //         });
+        
+    //     if (!response.ok) {
+    //             throw new Error(`Response status: ${response.status}`);
+    //     }
+    
+    //     const result = await response.json();    
+    //     if (result.response == "true") {
+    //         alert("User is equal");
+    //     }
+    // } catch (error) {
+    //     console.error(error.message);
+    // }
+// };
+
+/*
 document.getElementById("myForm").addEventListener("click", function(event){
   event.preventDefault();
   document.getElementById("myForm").style.display = "none";
 });
+*/
 
 		
 		// TO SEND the formulary trough HERE.
